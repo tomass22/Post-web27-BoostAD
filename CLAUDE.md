@@ -106,5 +106,6 @@ cd backend && npm test
 npm run format:check
 ```
 
+- 응답을 마칠 때 **Stop 훅**(`.claude/hooks/stop-typecheck.sh`)이 develop 이후 바뀐 패키지만 위 타입 검사를 돌리고, 실패할 때만 block한다. 같은 변경 상태의 실패는 한 번만 막는다 — 못 고치면 이유를 사용자에게 알린다.
 - `backend/.env`의 `DB_PORT`는 13306이다(코드 기본값 3306과 다르다). 로컬 실행 세부는 `docs/codemap/40-infra.md` §2.
 - 루트 `npm run lint`는 backend에서 `--fix`로 파일을 고친다. 검사만 하려면 패키지별로 `npx eslint`를 쓴다.
