@@ -22,9 +22,10 @@ if ! git cat-file -e "${hash}^{commit}" 2>/dev/null; then
   exit 0
 fi
 
-behind=$(git rev-list --count "${hash}..HEAD" 2>/dev/null || echo 0)
+# codemap 자체만 바꾼 커밋(문서 갱신)은 뒤처짐으로 세지 않는다 — 코드가 바뀐 커밋만 센다.
+behind=$(git rev-list --count "${hash}..HEAD" -- . ':(exclude)docs/codemap' 2>/dev/null || echo 0)
 if [ "$behind" = "0" ]; then
-  echo "[codemap] 최신 (last-synced ${hash:0:7} = HEAD). 작업 전에 ${index}부터 읽는다."
+  echo "[codemap] 최신 (last-synced ${hash:0:7} 이후 코드 변경 없음). 작업 전에 ${index}부터 읽는다."
   exit 0
 fi
 
