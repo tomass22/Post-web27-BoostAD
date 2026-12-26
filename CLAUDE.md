@@ -20,6 +20,7 @@
 - **`docs/codemap/00-INDEX.md`부터 읽는다.** 구조 · 흐름 · 설계 계약 · 함정이 영역별로 정리돼 있다. 세션 시작 훅이 codemap이 HEAD보다 몇 커밋 뒤처졌는지, 어느 영역이 바뀌었는지 알려 준다. 뒤처진 영역은 codemap보다 코드를 믿는다.
 - 돈 흐름(경매 · 선차감 · 클릭 · 환원 · 정산)을 건드리면 `docs/codemap/02-flow-ad-serving.md`를 먼저 읽는다.
 - 측정 · 벤치마크 전에는 INDEX §4 함정 Top 10을 확인한다(10초 앱 캐시, `/api/benchmark/spent`의 원복 등).
+- 반복 작업은 프로젝트 스킬을 쓴다: `boostad-workflow`(이슈 · PR · 머지 후 정리 · 핸드오프) · `boostad-experiment`(측정 · 리포트 · ADR · wiki 반영) · `boostad-codemap`(codemap 갱신 · 검사).
 
 ## 3. 문서는 어디에
 

@@ -76,7 +76,7 @@
 2. **OAuth state는 1회용이고 만료를 확인한다.**
 3. **register 의도로는 로그인 토큰을 주지 않는다.** 가입과 로그인을 분리한다.
 4. **웰컴 크레딧은 조건부 UPDATE로 한 번만.**
-5. **수익 배분율 0.8은 네 곳에 하드코딩**돼 있어 같이 바꿔야 한다: `publisher/publisher.service.ts`(2곳) · `sdk/sdk.service.ts`(`backend/src` 기준) · `publisher/scripts/migrate-past-earnings-simple.ts`.
+5. **수익 배분율 0.8은 네 곳에 하드코딩**돼 있어 같이 바꿔야 한다: `backend/src/publisher/publisher.service.ts`(2곳) · `backend/src/sdk/sdk.service.ts` · `backend/src/publisher/scripts/migrate-past-earnings-simple.ts`.
 
 ## 7. 숨겨진 트랩
 
