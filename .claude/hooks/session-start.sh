@@ -22,15 +22,16 @@ if ! git cat-file -e "${hash}^{commit}" 2>/dev/null; then
   exit 0
 fi
 
-# codemap 자체만 바꾼 커밋(문서 갱신)은 뒤처짐으로 세지 않는다 — 코드가 바뀐 커밋만 센다.
-behind=$(git rev-list --count "${hash}..HEAD" -- . ':(exclude)docs/codemap' 2>/dev/null || echo 0)
+# codemap과 무관한 파일(codemap 자체 · CLAUDE.md · .claude/)만 바꾼 커밋은 뒤처짐으로 세지 않는다.
+excl=(':(exclude)docs/codemap' ':(exclude)CLAUDE.md' ':(exclude).claude')
+behind=$(git rev-list --count "${hash}..HEAD" -- . "${excl[@]}" 2>/dev/null || echo 0)
 if [ "$behind" = "0" ]; then
   echo "[codemap] 최신 (last-synced ${hash:0:7} 이후 코드 변경 없음). 작업 전에 ${index}부터 읽는다."
   exit 0
 fi
 
 # 바뀐 파일을 디렉터리 기준 상위 3단계로 묶어 많이 바뀐 순서로 8개까지 (codemap 자체 변경은 제외)
-areas=$(git diff --name-only "${hash}..HEAD" -- . ':(exclude)docs/codemap' 2>/dev/null \
+areas=$(git diff --name-only "${hash}..HEAD" -- . "${excl[@]}" 2>/dev/null \
   | awk -F/ '{ d = NF - 1; if (d > 3) d = 3; if (d == 0) { print "(root)"; next }
               out = $1; for (i = 2; i <= d; i++) out = out "/" $i; print out }' \
   | sort | uniq -c | sort -rn | head -8 \
